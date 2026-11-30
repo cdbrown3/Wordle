@@ -63,15 +63,6 @@ public class User {
         return this.gamesPlayed;
     }
 
-    public double getWeightedAverageScore()
-    {
-        // Using beyesian weighted average to take away the advantage to someone that has only played a few games
-        // average = (S + (B X W)) / (G + W)
-        final double BASE_AVERAGE = 3.0; // on average it would take 3 guesses
-        final int BASE_GAMES_PLAYED = 10;
-        return (overallScore + (BASE_AVERAGE * BASE_GAMES_PLAYED)) / (gamesPlayed + BASE_GAMES_PLAYED);
-    }
-
     @Override
     public String toString()
     {

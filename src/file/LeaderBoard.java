@@ -118,18 +118,18 @@ public class LeaderBoard {
         for (User user : users.values())
         {
             // Will be null if it's not been set yet
-            if (u1 == null || user.getWeightedAverageScore() < u1.getWeightedAverageScore())
+            if (u1 == null || getWeightedAverageScore(user) < getWeightedAverageScore(u1))
             {
                 u3 = u2;
                 u2 = u1;
                 u1 = user;
             }
-            else if (u2 == null || user.getWeightedAverageScore() < u2.getWeightedAverageScore())
+            else if (u2 == null ||  getWeightedAverageScore(user) < getWeightedAverageScore(u2))
             {
                 u3 = u2;
                 u2 = user;
             }
-            else if (u3 == null || user.getWeightedAverageScore() < u3.getWeightedAverageScore())
+            else if (u3 == null ||  getWeightedAverageScore(user) < getWeightedAverageScore(u3))
             {
                 u3 = user;
             }
@@ -137,6 +137,15 @@ public class LeaderBoard {
 
         // I don't think this is what I actually want
         return new User[]{u1, u2, u3};
+    }
+
+    private static double getWeightedAverageScore(User user)
+    {
+        // Using beyesian weighted average to take away the advantage to someone that has only played a few games
+        // average = (S + (B X W)) / (G + W)
+        final double BASE_AVERAGE = 3.0; // on average it would take 3 guesses
+        final int BASE_GAMES_PLAYED = 10;
+        return (user.getOverallScore() + (BASE_AVERAGE * BASE_GAMES_PLAYED)) / (user.getGamesPlayed() + BASE_GAMES_PLAYED);
     }
 
     private static String formatUser(User user)
