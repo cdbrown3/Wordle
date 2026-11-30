@@ -184,7 +184,7 @@ public class WordleView implements KeyListener, GameListener {
     @Override
     public void handleShowScore(int score)
     {
-        // TODO: Handle showing the score
+        // TODO: Handle showing the score v2
 
     }
 
